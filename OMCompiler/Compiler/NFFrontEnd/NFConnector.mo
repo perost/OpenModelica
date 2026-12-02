@@ -204,6 +204,16 @@ public
     output Boolean isExpandable = ConnectorType.isExpandable(conn.cty);
   end isExpandable;
 
+  function isPotentiallyPresent
+    input Connector conn;
+    output Boolean res := ConnectorType.isPotentiallyPresent(conn.cty);
+  end isPotentiallyPresent;
+
+  function isUndeclared
+    input Connector conn;
+    output Boolean res := ConnectorType.isUndeclared(conn.cty);
+  end isUndeclared;
+
   function isArray
     input Connector conn;
     output Boolean isArray = Type.isArray(conn.ty);

@@ -19,6 +19,7 @@ ExpandableConnectorArray1.mo \
 ExpandableConnectorArray2.mo \
 ExpandableConnectorArray3.mo \
 ExpandableConnectorArray4.mo \
+ExpandableConnectorArray7.mo \
 ExpandableConnectorComplex1.mo \
 ExpandableConnectorFlow1.mo \
 ExpandableConnectorFlow2.mo \
@@ -28,6 +29,7 @@ ExpandableConnectorNonDecl1.mo \
 ExpandableConnectorNonDecl2.mo \
 ExpandableConnectorNonDecl3.mo \
 ExpandableConnectorNonDecl4.mo \
+ExpandableConnectorNonDecl5.mo \
 ExpandableConnectorPresent1.mo \
 ExpandableConnectorPresent2.mo \
 InvalidExpandableConnector1.mo \

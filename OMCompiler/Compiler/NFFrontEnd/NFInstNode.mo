@@ -2600,9 +2600,12 @@ uniontype InstNode
       case CLASS_NODE()
         algorithm
           cls := Pointer.access(node.cls);
-          cls := Class.classTreeApply(cls, ClassTree.clone);
-          node.cls := Pointer.create(cls);
-          node.caches := CachedData.empty();
+
+          if not Class.isBuiltin(cls) then
+            cls := Class.classTreeApply(cls, ClassTree.clone);
+            node.cls := Pointer.create(cls);
+            node.caches := CachedData.empty();
+          end if;
         then
           ();
 

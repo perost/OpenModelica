@@ -302,10 +302,25 @@ public
     deleted := InstNode.isComponent(node) and Component.isDeleted(InstNode.component(node));
   end isDeleted;
 
+  function isPotentiallyPresent
+    input Variable variable;
+    output Boolean res = ConnectorType.isPotentiallyPresent(variable.attributes.connectorType);
+  end isPotentiallyPresent;
+
   function isPresent
     input Variable variable;
     output Boolean present = not ConnectorType.isPotentiallyPresent(variable.attributes.connectorType);
   end isPresent;
+
+  function setPresent
+    input output Variable variable;
+  protected
+    Attributes attr;
+  algorithm
+    attr := variable.attributes;
+    attr.connectorType := ConnectorType.setPresent(attr.connectorType);
+    variable.attributes := attr;
+  end setPresent;
 
   function isPotential
     input Variable variable;

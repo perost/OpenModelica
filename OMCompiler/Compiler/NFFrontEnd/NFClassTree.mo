@@ -697,14 +697,19 @@ public
     algorithm
       outTree := match tree
         local
-          array<InstNode> clss;
+          array<InstNode> clss, comps;
 
         case EXPANDED_TREE()
           algorithm
-            clss := arrayCopy(tree.classes);
-            clss := Array.mapNoCopy(clss, InstNode.clone);
+            clss := Array.map(tree.classes, InstNode.clone);
           then
             EXPANDED_TREE(tree.tree, clss, tree.components, tree.exts, tree.imports, tree.duplicates);
+
+        case FLAT_TREE()
+          algorithm
+            comps := Array.map(tree.components, InstNode.clone);
+          then
+            FLAT_TREE(tree.tree, tree.classes, comps, tree.imports, tree.duplicates);
 
         else tree;
       end match;
